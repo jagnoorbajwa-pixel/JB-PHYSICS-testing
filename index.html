@@ -12,24 +12,14 @@
 ================================ */
 
 :root {
-  --bg-color: #f4f7fc;
-  --text-color: #1e293b;
-  --header-bg: linear-gradient(120deg, #1e293b, #3b5998);
-  --card-bg: #ffffff;
-  --card-text: #475569;
-  --section-heading: #172554;
-  --hero-bg: linear-gradient(135deg, #e0f2fe, #ede9fe);
-  --nav-bg: #172554;
-}
-
-body.dark-mode {
-  --bg-color: #0f172a; 
-  --text-color: #f1f5f9; 
-  --header-bg: linear-gradient(120deg, #020617, #1e293b);
-  --card-bg: #1e293b; 
+  /* Deep Black Theme */
+  --bg-color: #0a0a0a;
+  --text-color: #f1f5f9;
+  --header-bg: linear-gradient(120deg, #000000, #1e293b);
+  --card-bg: rgba(30, 41, 59, 0.6); 
   --card-text: #cbd5e1;
   --section-heading: #fbbf24; 
-  --hero-bg: linear-gradient(135deg, #1e293b, #334155);
+  --hero-bg: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(51, 65, 85, 0.8));
   --nav-bg: #020617;
 }
 
@@ -40,7 +30,7 @@ body.dark-mode {
 }
 
 body {
-  font-family: Arial, sans-serif;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: var(--bg-color);
   color: var(--text-color);
   line-height: 1.6;
@@ -68,11 +58,12 @@ html {
   height: 45px;
   font-size: 20px;
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
   transition: 0.3s;
   display: flex;
   align-items: center;
   justify-content: center;
+  backdrop-filter: blur(10px);
 }
 
 #theme-btn:hover {
@@ -88,14 +79,15 @@ html {
   bottom: 20px;
   right: 20px;
   z-index: 999;
-  background: #172554;
+  background: rgba(23, 37, 84, 0.8);
   border: 2px solid #fbbf24;
   border-radius: 50px;
   padding: 8px 15px;
   display: flex;
   align-items: center;
   gap: 12px;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
 }
 
 #music-controls button {
@@ -131,7 +123,7 @@ html {
   width: 100%;
   min-height: 55px;
   overflow: hidden;
-  background: #111827;
+  background: #000000;
   color: white;
   border-bottom: 3px solid #fbbf24;
 }
@@ -189,9 +181,104 @@ html {
 }
 
 /* ===============================
-   WEBSITE HEADER
+   NEW PROFESSIONAL HERO SECTION
 ================================ */
 
+.hero-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 550px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.hero-bg-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 70%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  z-index: 1;
+  mask-image: linear-gradient(to left, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, black 70%, transparent 100%);
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(10, 10, 10, 0.95) 40%, rgba(10, 10, 10, 0.4) 70%, transparent 100%);
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 650px;
+  padding: 40px 5%;
+  color: white;
+}
+
+.hero-content h1 {
+  font-size: 45px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: white;
+}
+
+.hero-underline {
+  width: 120px;
+  height: 4px;
+  background: #fbbf24;
+  margin: 15px 0;
+}
+
+.hero-content h2 {
+  font-size: 24px;
+  color: #e2e8f0;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.hero-content p {
+  font-size: 16px;
+  color: #cbd5e1;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+/* Feature Bar */
+.features-bar {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+  background: white;
+  padding: 20px 15px;
+  border-radius: 50px;
+  margin: -30px 20px 30px 20px;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0f172a;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* ===============================
+   WEBSITE HEADER (Fallback/Logo)
+================================ */
 header {
   background: var(--header-bg);
   color: white;
@@ -211,7 +298,7 @@ header {
 }
 
 header p {
-  color: #dbeafe;
+  color: #94a3b8;
   margin-top: 8px;
   font-size: 16px;
 }
@@ -235,7 +322,7 @@ nav {
   position: sticky;
   top: 0;
   z-index: 100;
-  box-shadow: 0 3px 10px #0002;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.5);
   transition: background 0.3s;
 }
 
@@ -253,7 +340,7 @@ nav button {
 nav button:hover,
 nav button.active {
   background: #fbbf24;
-  color: #172554;
+  color: #000000;
 }
 
 /* ===============================
@@ -281,7 +368,7 @@ nav button.active {
 }
 
 /* ===============================
-   HOME / WELCOME
+   HOME / WELCOME (Old Hero)
 ================================ */
 
 .hero {
@@ -290,6 +377,8 @@ nav button.active {
   background: var(--hero-bg);
   border-radius: 18px;
   transition: background 0.3s;
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
 }
 
 .hero h1 {
@@ -319,6 +408,7 @@ nav button.active {
   cursor: pointer;
   font-size: 16px;
   font-weight: bold;
+  transition: 0.3s;
 }
 
 .main-button:hover {
@@ -326,16 +416,17 @@ nav button.active {
 }
 
 /* ===============================
-   COUNTDOWN MAIN SECTION (HORIZONTAL)
+   COUNTDOWN MAIN SECTION
 ================================ */
 
 .countdown-section {
   margin: 30px 0;
   padding: 35px 15px;
-  background: linear-gradient(135deg, #111827, #263b70);
+  background: linear-gradient(135deg, #000000, #1e293b);
   color: white;
   text-align: center;
   border-radius: 16px;
+  border: 1px solid rgba(251, 191, 36, 0.3);
 }
 
 .countdown-section .label {
@@ -353,7 +444,7 @@ nav button.active {
 .countdown-grid {
   display: flex;
   justify-content: center;
-  flex-direction: row; /* Horizontal row */
+  flex-direction: row;
   flex-wrap: wrap;
   gap: 12px;
   margin: 20px auto;
@@ -363,15 +454,16 @@ nav button.active {
   min-width: 105px;
   padding: 18px 12px;
   border-radius: 12px;
-  background: white;
-  color: #111827;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
   flex: 1;
   max-width: 140px;
+  border: 1px solid rgba(255,255,255,0.1);
 }
 
 .count-box strong {
   display: block;
-  color: #dc2626;
+  color: #fbbf24;
   font-size: 35px;
   line-height: 1.3;
 }
@@ -413,27 +505,24 @@ nav button.active {
   background: var(--card-bg);
   padding: 24px;
   border-radius: 13px;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.5);
   border-top: 4px solid #2563eb;
+  border-left: 1px solid rgba(255,255,255,0.05);
+  border-right: 1px solid rgba(255,255,255,0.05);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
   transition: 0.4s ease;
   display: flex;
   flex-direction: column;
   overflow: hidden; 
   max-height: 250px; 
+  backdrop-filter: blur(10px);
 }
 
 .card:hover {
   max-height: 1200px; 
-  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 25px rgba(251, 191, 36, 0.15);
+  border-top: 4px solid #fbbf24;
   transform: translateY(-5px);
-}
-
-body.dark-mode .card {
-  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
-}
-
-body.dark-mode .card:hover {
-  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
 }
 
 .card h3 {
@@ -475,7 +564,7 @@ body.dark-mode .card:hover {
 .hover-content ul li a {
   display: block;
   padding: 10px;
-  background: var(--bg-color);
+  background: rgba(255,255,255,0.05);
   color: var(--text-color);
   text-decoration: none;
   border-radius: 6px;
@@ -487,7 +576,28 @@ body.dark-mode .card:hover {
 
 .hover-content ul li a:hover {
   background: #fbbf24;
-  color: #172554;
+  color: #000000;
+}
+
+/* ===============================
+   PRACTICE ZONE STYLES
+================================ */
+.practice-option {
+  padding: 15px;
+  border-radius: 8px;
+  border: 2px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.05);
+  color: var(--text-color);
+  font-size: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+  font-weight: bold;
+}
+
+.practice-option:hover {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.1);
 }
 
 /* ===============================
@@ -504,7 +614,8 @@ body.dark-mode .card:hover {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
 }
 
 .lab-box {
@@ -520,11 +631,12 @@ body.dark-mode .card:hover {
 }
 
 footer {
-  background: #111827;
+  background: #000000;
   color: white;
   text-align: center;
   padding: 25px 15px;
   margin-top: 40px;
+  border-top: 1px solid rgba(255,255,255,0.1);
 }
 
 footer strong {
@@ -534,6 +646,39 @@ footer strong {
 /* ===============================
    MOBILE RESPONSIVENESS
 ================================ */
+
+@media(max-width: 768px) {
+  .hero-wrapper {
+    min-height: 600px;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .hero-bg-img {
+    width: 100%;
+    height: 60%;
+    top: 0;
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+  .hero-overlay {
+    background: linear-gradient(to top, rgba(10, 10, 10, 1) 40%, transparent 80%);
+  }
+  .hero-content {
+    padding-top: 250px;
+    text-align: center;
+  }
+  .hero-underline {
+    margin: 15px auto;
+  }
+  .features-bar {
+    flex-direction: column;
+    border-radius: 15px;
+    margin: -20px 10px 20px 10px;
+    gap: 15px;
+  }
+  .hero-content h1 { font-size: 32px; }
+  .hero-content h2 { font-size: 18px; }
+}
 
 @media(max-width: 600px) {
   .logo { font-size: 27px; }
@@ -582,6 +727,7 @@ footer strong {
   <button onclick="playNext()" title="Next">⏭️</button>
 </div>
 
+<!-- TOP EXAM COUNTDOWN BANNER -->
 <div class="top-exam-banner">
   <div class="top-counter">
     <span id="bannerDays">000</span>
@@ -605,12 +751,43 @@ footer strong {
   </div>
 </div>
 
-<header>
-  <div class="logo">PHYSICS <span>WITH JB</span></div>
-  <p>Explore Physics Beyond the Classroom</p>
-  <div class="teacher-name">JAGNOOR SINGH | PHYSICS EDUCATOR</div>
-</header>
+<!-- NEW PROFESSIONAL HERO SECTION -->
+<div class="hero-wrapper">
+  <!-- Background Image (Updated to banner.jpeg) -->
+  <img src="banner.jpeg" class="hero-bg-img" alt="Jagnoor Singh">
+  
+  <!-- Dark Overlay for readability -->
+  <div class="hero-overlay"></div>
 
+  <!-- Content Container -->
+  <div class="hero-content">
+    <h1>WELCOME TO<br><span style="color: #fbbf24;">PHYSICS WITH JB</span></h1>
+    <div class="hero-underline"></div>
+    <h2>Learn • Understand • Practice • Succeed</h2>
+    <p>Welcome to your digital Physics learning platform. Explore concepts, master numerical problems, prepare for CBSE examinations and strengthen your Physics foundation.</p>
+    <p style="font-weight: bold; color: #fbbf24; margin-top: 10px;">Guided by Jagnoor Singh, Physics Educator.</p>
+    
+    <div style="display: flex; gap: 15px; margin-top: 25px;">
+      <button class="main-button" style="margin-top: 0; background: #fbbf24; color: #000; padding: 15px 30px; font-size: 18px;" onclick="showSection('grade12', document.querySelector('nav button:nth-child(5)'))">
+        ▶ Start Learning Now
+      </button>
+      <button class="main-button" style="margin-top: 0; background: transparent; border: 2px solid white; padding: 15px 20px;" onclick="startLab()">
+        ⬇
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES BAR (The white strip at the bottom) -->
+<div class="features-bar">
+  <div class="feature-item"><span>📖</span> CBSE & JEE Focused Content</div>
+  <div class="feature-item"><span>🎓</span> Expert Guidance & Tips</div>
+  <div class="feature-item"><span>📈</span> Practice Questions & PYQs</div>
+  <div class="feature-item"><span>🧊</span> 3D Physics Lab (Interactive)</div>
+  <div class="feature-item"><span>🏆</span> Track Your Progress</div>
+</div>
+
+<!-- NAVIGATION MENU -->
 <nav>
   <button class="active" onclick="showSection('home',this)">HOME</button>
   <button onclick="showSection('grade9',this)">GRADE 9</button>
@@ -627,13 +804,7 @@ footer strong {
 
 <!-- HOME PAGE -->
 <section id="home" class="page-section active">
-  <div class="hero">
-    <h1>WELCOME TO PHYSICS WITH JB</h1>
-    <h2>Learn • Understand • Practice • Succeed</h2>
-    <p>Welcome to your digital Physics learning platform. Explore concepts, master numerical problems, prepare for CBSE examinations and strengthen your Physics foundation.</p>
-    <p>Guided by Jagnoor Singh, Physics Educator.</p>
-    <button class="main-button" onclick="startLab()">ENTER PHYSICS LAB</button>
-  </div>
+  <!-- Removed old hero text to avoid duplication since it's now at the top -->
 
   <h2 class="section-heading">EXPLORE YOUR CLASS</h2>
   <div class="cards">
@@ -765,79 +936,18 @@ footer strong {
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" style="grid-column: 1 / -1;">
       <h3>QUESTION PRACTICE</h3>
-      <p>Practice questions to strengthen your concepts. <strong>(Hover to view)</strong></p>
-      <div class="hover-content">
-        <ul>
-          <li><a href="#" target="_blank">Multiple Choice Questions</a></li>
-          <li><a href="#" target="_blank">Numerical Problems</a></li>
-          <li><a href="#" target="_blank">Short Answer Questions</a></li>
-        </ul>
+      <p>Test your knowledge with instant feedback. <strong>(Hover to view)</strong></p>
+      <div class="hover-content" style="min-height: 200px;">
+        <div id="start-10" style="text-align: center; padding: 20px;">
+          <button class="main-button" onclick="startPractice('grade10', 'mcq', 'practice-area-10')">Start MCQ Quiz</button>
+          <button class="main-button" style="background:#2563eb; margin-top:10px;" onclick="startPractice('grade10', 'assertion', 'practice-area-10')">Start Assertion & Reason</button>
+        </div>
+        <div id="practice-area-10" style="display: none;"></div>
       </div>
     </div>
 
-    <div class="card">
-      <h3>MOCK TEST (FOR EVALUATION)</h3>
-      <p>Timed tests to evaluate your preparation level. <strong>(Hover to view)</strong></p>
-      <div class="hover-content">
-        <ul>
-          <li><a href="#" target="_blank">Mock Test 1</a></li>
-          <li><a href="#" target="_blank">Mock Test 2</a></li>
-          <li><a href="#" target="_blank">Full Syllabus Test</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>PRACTICE QUESTION PAPER</h3>
-      <p>Full-length sample papers for exam practice. <strong>(Hover to view)</strong></p>
-      <div class="hover-content">
-        <ul>
-          <li><a href="#" target="_blank">Sample Paper 1</a></li>
-          <li><a href="#" target="_blank">Sample Paper 2</a></li>
-          <li><a href="#" target="_blank">Previous Year Paper</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>VIDEO NOTES LECTURES</h3>
-      <p>Chapter-wise video explanations for better understanding. <strong>(Hover to view)</strong></p>
-      <div class="hover-content">
-        <ul>
-          <li><a href="#" target="_blank">Ch 1: Light</a></li>
-          <li><a href="#" target="_blank">Ch 2: Human Eye & Colourful World</a></li>
-          <li><a href="#" target="_blank">Ch 3: Electricity</a></li>
-          <li><a href="#" target="_blank">Ch 4: Magnetic Effects</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>VIDEO NUMERICAL SERIES</h3>
-      <p>Step-by-step numerical problem solving videos. <strong>(Hover to view)</strong></p>
-      <div class="hover-content">
-        <ul>
-          <li><a href="#" target="_blank">Light Numericals</a></li>
-          <li><a href="#" target="_blank">Electricity Numericals</a></li>
-          <li><a href="#" target="_blank">Magnetic Effects Numericals</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>3D SIMULATOR</h3>
-      <p>Interactive 3D simulations to visualize concepts. <strong>(Hover to view)</strong></p>
-      <div class="hover-content">
-        <ul>
-          <li><a href="#" target="_blank">Ray Optics Simulator</a></li>
-          <li><a href="#" target="_blank">Human Eye 3D Model</a></li>
-          <li><a href="#" target="_blank">Circuit Builder</a></li>
-          <li><a href="#" target="_blank">Magnetic Field 3D</a></li>
-        </ul>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -991,97 +1101,18 @@ footer strong {
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" style="grid-column: 1 / -1;">
       <h3>QUESTION PRACTICE</h3>
-      <p>Practice questions to strengthen your concepts. <strong>(Hover to view)</strong></p>
-      <div class="hover-content">
-        <ul>
-          <li><a href="#" target="_blank">Multiple Choice Questions</a></li>
-          <li><a href="#" target="_blank">Numerical Problems</a></li>
-          <li><a href="#" target="_blank">Short Answer Questions</a></li>
-          <li><a href="#" target="_blank">Derivations Practice</a></li>
-        </ul>
+      <p>Test your knowledge with instant feedback. <strong>(Hover to view)</strong></p>
+      <div class="hover-content" style="min-height: 200px;">
+        <div id="start-12" style="text-align: center; padding: 20px;">
+          <button class="main-button" onclick="startPractice('grade12', 'mcq', 'practice-area-12')">Start MCQ Quiz</button>
+          <button class="main-button" style="background:#2563eb; margin-top:10px;" onclick="startPractice('grade12', 'assertion', 'practice-area-12')">Start Assertion & Reason</button>
+        </div>
+        <div id="practice-area-12" style="display: none;"></div>
       </div>
     </div>
 
-    <div class="card">
-      <h3>MOCK TEST (FOR EVALUATION)</h3>
-      <p>Timed tests to evaluate your preparation level. <strong>(Hover to view)</strong></p>
-      <div class="hover-content">
-        <ul>
-          <li><a href="#" target="_blank">Mock Test 1</a></li>
-          <li><a href="#" target="_blank">Mock Test 2</a></li>
-          <li><a href="#" target="_blank">Mock Test 3</a></li>
-          <li><a href="#" target="_blank">Full Syllabus Mock Test</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>PRACTICE QUESTION PAPER</h3>
-      <p>Full-length sample papers for exam practice. <strong>(Hover to view)</strong></p>
-      <div class="hover-content">
-        <ul>
-          <li><a href="#" target="_blank">Sample Paper 1</a></li>
-          <li><a href="#" target="_blank">Sample Paper 2</a></li>
-          <li><a href="#" target="_blank">Sample Paper 3</a></li>
-          <li><a href="#" target="_blank">Previous Year Board Paper</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>VIDEO NOTES LECTURES</h3>
-      <p>Chapter-wise video explanations for better understanding. <strong>(Hover to view)</strong></p>
-      <div class="hover-content">
-        <ul>
-          <li><a href="#" target="_blank">Ch 1: Electric Charges and Fields</a></li>
-          <li><a href="#" target="_blank">Ch 2: Potential & Capacitance</a></li>
-          <li><a href="#" target="_blank">Ch 3: Current Electricity</a></li>
-          <li><a href="#" target="_blank">Ch 4: Moving Charges & Magnetism</a></li>
-          <li><a href="#" target="_blank">Ch 5: Magnetism & Matter</a></li>
-          <li><a href="#" target="_blank">Ch 6: EMI</a></li>
-          <li><a href="#" target="_blank">Ch 7: Alternating Current</a></li>
-          <li><a href="#" target="_blank">Ch 8: EM Waves</a></li>
-          <li><a href="#" target="_blank">Ch 9: Ray Optics</a></li>
-          <li><a href="#" target="_blank">Ch 10: Wave Optics</a></li>
-          <li><a href="#" target="_blank">Ch 11: Dual Nature</a></li>
-          <li><a href="#" target="_blank">Ch 12: Atoms</a></li>
-          <li><a href="#" target="_blank">Ch 13: Nuclei</a></li>
-          <li><a href="#" target="_blank">Ch 14: Semiconductor Electronics</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>VIDEO NUMERICAL SERIES</h3>
-      <p>Step-by-step numerical problem solving videos. <strong>(Hover to view)</strong></p>
-      <div class="hover-content">
-        <ul>
-          <li><a href="#" target="_blank">Electrostatics Numericals</a></li>
-          <li><a href="#" target="_blank">Current Electricity Numericals</a></li>
-          <li><a href="#" target="_blank">Magnetism Numericals</a></li>
-          <li><a href="#" target="_blank">EMI & AC Numericals</a></li>
-          <li><a href="#" target="_blank">Optics Numericals</a></li>
-          <li><a href="#" target="_blank">Modern Physics Numericals</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>3D SIMULATOR</h3>
-      <p>Interactive 3D simulations to visualize concepts. <strong>(Hover to view)</strong></p>
-      <div class="hover-content">
-        <ul>
-          <li><a href="#" target="_blank">Electric Field Simulator</a></li>
-          <li><a href="#" target="_blank">Magnetic Field 3D Lines</a></li>
-          <li><a href="#" target="_blank">AC Generator Simulation</a></li>
-          <li><a href="#" target="_blank">Prism Ray Diagram</a></li>
-          <li><a href="#" target="_blank">Semiconductor Diode</a></li>
-          <li><a href="#" target="_blank">Nuclear Decay Simulator</a></li>
-        </ul>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1244,7 +1275,6 @@ footer strong {
 ================================ */
 const baseURL = "https://physicswithjb-f84c4-default-rtdb.asia-southeast1.firebasedatabase.app/";
 
-// Function to fetch and display chapters
 function loadChapters(gradeName, listElementId) {
   const url = `${baseURL}${gradeName}.json`;
   const listContainer = document.getElementById(listElementId);
@@ -1254,25 +1284,20 @@ function loadChapters(gradeName, listElementId) {
   fetch(url)
     .then(response => response.json())
     .then(data => {
-      listContainer.innerHTML = ''; // Clear loading text
+      listContainer.innerHTML = ''; 
 
       if (data) {
         for (const key in data) {
           const chapter = data[key];
           
-          // Check if the link has a comma (multiple files)
           if (chapter.link && chapter.link.includes(',')) {
-            // Split the links by comma
             const links = chapter.link.split(',');
-            
-            // Create a list item for each link
             links.forEach((singleLink, index) => {
               const li = document.createElement('li');
               li.innerHTML = `<a href="${singleLink.trim()}" target="_blank">${chapter.title} (Part ${index + 1})</a>`;
               listContainer.appendChild(li);
             });
           } else {
-            // If only one link, add it normally
             const li = document.createElement('li');
             li.innerHTML = `<a href="${chapter.link}" target="_blank">${chapter.title}</a>`;
             listContainer.appendChild(li);
@@ -1288,11 +1313,134 @@ function loadChapters(gradeName, listElementId) {
     });
 }
 
-// Load Grade 12 chapters into the grade12 list
 loadChapters('grade12', 'firebase-chapters');
-
-// Load Grade 10 chapters into the grade10 list
 loadChapters('grade10', 'firebase-chapters-10');
+
+
+/* ===============================
+   INTERACTIVE PRACTICE LOGIC
+================================ */
+let practiceQuestions = [];
+let currentQIndex = 0;
+let currentCorrect = 0;
+let activeContainerId = "";
+
+async function startPractice(grade, type, containerId) {
+  activeContainerId = containerId;
+  const url = `${baseURL}practice/${grade}/${type}.json`;
+  const startScreen = document.getElementById(containerId.replace('practice-area', 'start'));
+  const container = document.getElementById(containerId);
+  
+  container.innerHTML = '<p style="text-align:center;">Loading questions...</p>';
+  container.style.display = 'block';
+  startScreen.style.display = 'none';
+  
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    
+    if (!data) {
+      container.innerHTML = '<p style="text-align:center; color:#dc2626;">No questions added to database yet.</p>';
+      return;
+    }
+
+    practiceQuestions = Object.values(data);
+    currentQIndex = 0;
+    showQuestion(containerId);
+    
+  } catch (error) {
+    container.innerHTML = '<p style="text-align:center; color:#dc2626;">Error loading questions.</p>';
+  }
+}
+
+function showQuestion(containerId) {
+  const container = document.getElementById(containerId);
+  
+  if (currentQIndex >= practiceQuestions.length) {
+    container.innerHTML = `
+      <div style="background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px; text-align: center;">
+        <h3>🎉 Practice Complete!</h3>
+        <p style="margin-top:10px;">You have finished all questions in this set.</p>
+        <button class="main-button" style="margin-top:20px; width:100%;" onclick="document.getElementById('${containerId}').style.display='none';">Close</button>
+      </div>
+    `;
+    return;
+  }
+
+  const q = practiceQuestions[currentQIndex];
+  currentCorrect = q.correct;
+  
+  let optionsHTML = '';
+  q.options.forEach((opt, index) => {
+    optionsHTML += `<button class="practice-option" id="opt-${index}" onclick="checkAnswer(${index}, '${containerId}')">${opt}</button>`;
+  });
+
+  // Check if the question has an image link
+  let imageHTML = '';
+  if (q.image) {
+    imageHTML = `<div style="text-align: center; margin-bottom: 20px;">
+                   <img src="${q.image}" alt="Question Diagram" style="max-width: 100%; height: auto; max-height: 250px; border-radius: 8px; border: 1px solid #ccc;">
+                 </div>`;
+  }
+
+  container.innerHTML = `
+    <div style="background: rgba(255, 255, 255, 0.05); padding: 20px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1);">
+      
+      <!-- Q: Question Text -->
+      <h4 style="margin-bottom: 15px; color: #fbbf24; font-size: 18px; line-height: 1.4;">
+        <span style="font-size: 22px;">Q:</span> ${q.question}
+      </h4>
+      
+      ${imageHTML}
+      
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        ${optionsHTML}
+      </div>
+      
+      <div id="feedback-${containerId}" style="margin-top: 15px; display: none; padding: 15px; background: rgba(0,0,0,0.5); border-radius: 8px; border-left: 4px solid #fbbf24; font-size: 15px;">
+        <strong id="fb-text-${containerId}" style="font-size: 16px;"></strong>
+        <!-- A: Answer Explanation -->
+        <p style="margin-top:8px; color: #cbd5e1;"><span style="color: #fbbf24; font-weight: bold; font-size: 18px;">A:</span> <span id="fb-exp-${containerId}"></span></p>
+      </div>
+      
+      <button id="next-${containerId}" class="main-button" style="display: none; margin-top: 15px; width: 100%;" onclick="nextQ('${containerId}')">Next Question</button>
+    </div>
+  `;
+}
+
+function checkAnswer(selectedIndex, containerId) {
+  const feedbackBox = document.getElementById(`feedback-${containerId}`);
+  const fbText = document.getElementById(`fb-text-${containerId}`);
+  const fbExp = document.getElementById(`fb-exp-${containerId}`);
+  const nextBtn = document.getElementById(`next-${containerId}`);
+  const q = practiceQuestions[currentQIndex];
+
+  const allOpts = document.querySelectorAll(`#${containerId} .practice-option`);
+  allOpts.forEach(btn => btn.style.pointerEvents = 'none');
+
+  if (selectedIndex === currentCorrect) {
+    document.getElementById(`opt-${selectedIndex}`).style.background = '#16a34a';
+    document.getElementById(`opt-${selectedIndex}`).style.color = 'white';
+    fbText.textContent = "✅ Correct!";
+    fbText.style.color = "#16a34a";
+  } else {
+    document.getElementById(`opt-${selectedIndex}`).style.background = '#dc2626';
+    document.getElementById(`opt-${selectedIndex}`).style.color = 'white';
+    document.getElementById(`opt-${currentCorrect}`).style.background = '#16a34a';
+    document.getElementById(`opt-${currentCorrect}`).style.color = 'white';
+    fbText.textContent = "❌ Incorrect.";
+    fbText.style.color = "#dc2626";
+  }
+
+  fbExp.textContent = q.explanation || "No explanation provided.";
+  feedbackBox.style.display = 'block';
+  nextBtn.style.display = 'block';
+}
+
+function nextQ(containerId) {
+  currentQIndex++;
+  showQuestion(containerId);
+}
 
 
 /* ===============================
@@ -1302,12 +1450,22 @@ function toggleTheme() {
   const body = document.body;
   const themeBtn = document.getElementById('theme-btn');
   
-  body.classList.toggle('dark-mode');
+  body.classList.toggle('light-mode');
   
-  if (body.classList.contains('dark-mode')) {
-    themeBtn.textContent = '☀️'; 
-  } else {
+  if (body.classList.contains('light-mode')) {
     themeBtn.textContent = '🌙'; 
+    document.documentElement.style.setProperty('--bg-color', '#f4f7fc');
+    document.documentElement.style.setProperty('--text-color', '#1e293b');
+    document.documentElement.style.setProperty('--card-bg', 'rgba(255,255,255,0.8)');
+    document.documentElement.style.setProperty('--card-text', '#475569');
+    document.documentElement.style.setProperty('--section-heading', '#172554');
+  } else {
+    themeBtn.textContent = '☀️'; 
+    document.documentElement.style.setProperty('--bg-color', '#0a0a0a');
+    document.documentElement.style.setProperty('--text-color', '#f1f5f9');
+    document.documentElement.style.setProperty('--card-bg', 'rgba(30, 41, 59, 0.6)');
+    document.documentElement.style.setProperty('--card-text', '#cbd5e1');
+    document.documentElement.style.setProperty('--section-heading', '#fbbf24');
   }
 }
 
@@ -1362,7 +1520,7 @@ function playBack() {
 
 
 /* ===============================
-   NAVIGATION SYSTEM
+   NAVIGATION SYSTEM & COUNTDOWN
 ================================ */
 function showSection(sectionId, button) {
   document.querySelectorAll('.page-section').forEach(section => {
@@ -1380,21 +1538,9 @@ function showSection(sectionId, button) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-/* ===============================
-   ENTER PHYSICS LAB BUTTON
-================================ */
-function startLab() {
-  const labButton = document.querySelector('nav button:last-child');
-  showSection('lab', labButton);
-}
-
-/* ===============================
-   LIVE COUNTDOWN SYSTEM
-================================ */
 function updateCountdowns() {
   const now = new Date().getTime();
 
-  // Grade 10 Exam Date: 22 Feb 2027
   const examDate10 = new Date(2027, 1, 22, 0, 0, 0).getTime();
   let diff10 = examDate10 - now;
   
@@ -1409,14 +1555,8 @@ function updateCountdowns() {
     document.getElementById('hours10').textContent = String(h).padStart(2, '0');
     document.getElementById('minutes10').textContent = String(m).padStart(2, '0');
     document.getElementById('seconds10').textContent = String(s).padStart(2, '0');
-  } else {
-    document.getElementById('bannerDays').textContent = '000';
-    document.querySelectorAll('#grade10 .countdown-grid').forEach(grid => {
-      grid.innerHTML = '<h2>EXAM DAY HAS ARRIVED!</h2>';
-    });
   }
 
-  // Grade 12 Exam Date: 16 Feb 2027
   const examDate12 = new Date(2027, 1, 16, 0, 0, 0).getTime();
   let diff12 = examDate12 - now;
 
@@ -1430,30 +1570,11 @@ function updateCountdowns() {
     document.getElementById('hours12').textContent = String(h).padStart(2, '0');
     document.getElementById('minutes12').textContent = String(m).padStart(2, '0');
     document.getElementById('seconds12').textContent = String(s).padStart(2, '0');
-  } else {
-    document.querySelectorAll('#grade12 .countdown-grid').forEach(grid => {
-      grid.innerHTML = '<h2>EXAM DAY HAS ARRIVED!</h2>';
-    });
   }
 }
 
 updateCountdowns();
 setInterval(updateCountdowns, 1000);
-
-/* ===============================
-   QUIZ LOGIC
-================================ */
-function checkAnswer(questionId, status) {
-  const resultElement = document.getElementById(questionId + '-result');
-  
-  if (status === 'correct') {
-    resultElement.textContent = "✅ Correct! Great job!";
-    resultElement.style.color = "#16a34a"; 
-  } else {
-    resultElement.textContent = "❌ Incorrect. Try again!";
-    resultElement.style.color = "#dc2626"; 
-  }
-}
 
 </script>
 
