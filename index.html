@@ -4,25 +4,945 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Physics With JB | Jagnoor Singh</title>
-<link rel="stylesheet" href="style.css">
+
+<style>
+/* ===============================
+   GLOBAL DESIGN & THEME VARIABLES
+================================ */
+:root {
+  --bg-color: #060911;
+  --text-color: #f1f5f9;
+  --card-bg: rgba(15, 23, 42, 0.78); 
+  --card-text: #cbd5e1;
+  --section-heading: #fbbf24; 
+  --topbar-bg: rgba(2, 6, 23, 0.96);
+  --border-color: rgba(255, 255, 255, 0.09);
+  --hero-bg: linear-gradient(120deg, #020617 0%, #0a1a3f 55%, #102a5c 100%);
+  --hero-text: #ffffff;
+  --hero-subtext: #94a3b8;
+  --box-bg: rgba(255, 255, 255, 0.07);
+}
+
+body.light-mode {
+  --bg-color: #f1f5f9;
+  --text-color: #0f172a;
+  --card-bg: #ffffff;
+  --card-text: #334155;
+  --section-heading: #b45309;
+  --topbar-bg: rgba(255, 255, 255, 0.96);
+  --border-color: rgba(15, 23, 42, 0.12);
+  --hero-bg: linear-gradient(120deg, #e0f2fe 0%, #dbeafe 55%, #bfdbfe 100%);
+  --hero-text: #0f172a;
+  --hero-subtext: #334155;
+  --box-bg: #f1f5f9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+  transition: background 0.35s, color 0.35s;
+}
+
+/* ===============================
+   TOP EXAM TICKER BANNER
+================================ */
+.top-exam-banner {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 38px;
+  overflow: hidden;
+  background: #000000;
+  color: #ffffff;
+  border-bottom: 2px solid #fbbf24;
+}
+
+.ticker-window {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: scrollingBanner 30s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.ticker-track span {
+  padding-right: 60px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: #fbbf24;
+}
+
+@keyframes scrollingBanner {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ===============================
+   TOP BRAND + NAV BAR
+================================ */
+.top-bar {
+  background: var(--topbar-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 25px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+  backdrop-filter: blur(10px);
+}
+
+.brand-logo {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+.brand-logo span {
+  color: #fbbf24;
+}
+
+body.light-mode .brand-logo {
+  color: #0f172a;
+}
+
+body.light-mode .brand-logo span {
+  color: #b45309;
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+nav button {
+  background: transparent;
+  color: var(--text-color);
+  border: none;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s;
+  border-radius: 6px;
+}
+
+nav button:hover,
+nav button.active {
+  background: #fbbf24;
+  color: #000000;
+}
+
+#theme-btn {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 2px solid #fbbf24;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.25s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+#theme-btn:hover {
+  transform: scale(1.08);
+}
+
+/* ===============================
+   MUSIC PLAYER
+================================ */
+#music-controls {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  z-index: 999;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1.5px solid #fbbf24;
+  border-radius: 50px;
+  padding: 5px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  backdrop-filter: blur(8px);
+}
+
+#music-controls button {
+  background: transparent;
+  border: none;
+  color: #fbbf24;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#music-controls button:hover {
+  transform: scale(1.2);
+  color: #ffffff;
+}
+
+#music-btn {
+  font-size: 13px !important;
+  font-weight: 700;
+  gap: 4px;
+}
+
+/* ===============================
+   HERO BANNER SECTION
+================================ */
+.hero-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--hero-bg);
+  border-bottom: 3px solid #fbbf24;
+  transition: background 0.35s;
+}
+
+.hero-wrapper::before {
+  content: "E = mc²   F = ma   V = IR   λ = h / p   qE = mg";
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  font-size: 22px;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.05);
+  letter-spacing: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1;
+  font-family: 'Courier New', monospace;
+}
+
+body.light-mode .hero-wrapper::before {
+  color: rgba(15, 23, 42, 0.07);
+}
+
+.hero-bg-img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 52%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  z-index: 2;
+  mask-image: linear-gradient(to left, black 70%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, black 70%, transparent 100%);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(2, 6, 23, 0.98) 45%, rgba(10, 26, 63, 0.65) 72%, transparent 100%);
+  z-index: 3;
+}
+
+body.light-mode .hero-overlay {
+  background: linear-gradient(to right, rgba(224, 242, 254, 0.98) 45%, rgba(219, 234, 254, 0.75) 72%, transparent 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 4;
+  max-width: 620px;
+  padding: 40px 5%;
+  color: var(--hero-text);
+}
+
+.hero-content h1 {
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--hero-text);
+}
+
+.hero-content h1 span {
+  color: #fbbf24;
+}
+
+body.light-mode .hero-content h1 span {
+  color: #b45309;
+}
+
+.hero-underline {
+  width: 85px;
+  height: 4px;
+  background: #fbbf24;
+  margin: 12px 0;
+  border-radius: 2px;
+}
+
+.hero-content h2 {
+  font-size: 17px;
+  color: var(--hero-subtext);
+  margin-bottom: 8px;
+  font-style: italic;
+}
+
+.hero-content p {
+  font-size: 15px;
+  color: var(--hero-subtext);
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.hero-teacher {
+  font-weight: 800;
+  color: #fbbf24 !important;
+}
+
+body.light-mode .hero-teacher {
+  color: #b45309 !important;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: #fbbf24;
+  color: #000000;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 22px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+}
+
+.btn-primary:hover {
+  background: #f59e0b;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--hero-text);
+  border: 2px solid #fbbf24;
+  border-radius: 8px;
+  padding: 11px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+body.light-mode .btn-secondary {
+  color: #0f172a;
+  border-color: #b45309;
+}
+
+.btn-secondary:hover {
+  background: #fbbf24;
+  color: #000000;
+}
+
+/* ===============================
+   CONTACT & SUPPORT HUB BAR
+================================ */
+.support-hub {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+  margin: 20px 25px;
+  position: relative;
+  z-index: 10;
+}
+
+.support-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-left: 5px solid #fbbf24;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+  transition: 0.25s;
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+.support-card:hover {
+  transform: translateY(-3px);
+  border-color: #fbbf24;
+}
+
+.support-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.support-label {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--card-text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.support-value {
+  font-size: 15px;
+  font-weight: 900;
+  color: var(--section-heading);
+}
+
+.support-badge {
+  background: rgba(251, 191, 36, 0.16);
+  color: var(--section-heading);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ===============================
+   MAIN CONTENT
+================================ */
+.container {
+  max-width: 1150px;
+  margin: auto;
+  padding: 15px 18px 40px;
+}
+
+.page-section {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.page-section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   DUAL COUNTDOWN DASHBOARD
+================================ */
+.dual-countdown-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+  margin: 22px 0;
+}
+
+.dual-countdown-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  transition: 0.3s;
+}
+
+.dual-countdown-card.class-10 { border-top: 4px solid #3b82f6; }
+.dual-countdown-card.class-12 { border-top: 4px solid #fbbf24; }
+
+.flash-tag {
+  display: inline-block;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 10px;
+  animation: flashTag 1.2s infinite;
+}
+
+@keyframes flashTag {
+  0%, 100% { background: #dc2626; color: #ffffff; }
+  50% { background: #fbbf24; color: #000000; }
+}
+
+.dual-countdown-card .label {
+  color: var(--section-heading);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  font-size: 12px;
+}
+
+.dual-countdown-card.class-10 .label { color: #2563eb; }
+body:not(.light-mode) .dual-countdown-card.class-10 .label { color: #60a5fa; }
+
+.dual-countdown-card h2 {
+  font-size: 23px;
+  color: var(--text-color);
+  margin: 5px 0 14px;
+  font-weight: 900;
+}
+
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px auto;
+}
+
+.count-box {
+  min-width: 76px;
+  padding: 12px 8px;
+  border-radius: 12px;
+  background: var(--box-bg);
+  color: var(--text-color);
+  flex: 1;
+  max-width: 105px;
+  border: 1px solid var(--border-color);
+}
+
+.count-box strong {
+  display: block;
+  color: #fbbf24;
+  font-size: 27px;
+  line-height: 1.2;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+body.light-mode .count-box strong { color: #b45309; }
+
+.dual-countdown-card.class-10 .count-box strong { color: #2563eb; }
+body:not(.light-mode) .dual-countdown-card.class-10 .count-box strong { color: #60a5fa; }
+
+.count-box span {
+  font-size: 10px;
+  font-weight: 900;
+  color: var(--card-text);
+}
+
+/* ===============================
+   SUB-TABS (INSIDE CBSE)
+================================ */
+.sub-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 25px;
+}
+
+.sub-tab-btn {
+  background: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid #fbbf24;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.sub-tab-btn:hover,
+.sub-tab-btn.active {
+  background: #fbbf24;
+  color: #000000;
+  border-color: #fbbf24;
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.35);
+}
+
+.sub-section {
+  display: none;
+  animation: fadeIn 0.35s ease;
+}
+
+.sub-section.active { display: block; }
+
+/* ===============================
+   CARDS & HEADINGS
+================================ */
+.section-heading {
+  text-align: center;
+  font-size: 25px;
+  color: var(--section-heading);
+  margin: 25px 0 16px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin: 20px 0;
+  align-items: start; 
+}
+
+.class-cards .card {
+  max-height: none;
+  height: auto;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  border-top: 3px solid #3b82f6;
+  background: var(--card-bg);
+  padding: 24px 20px;
+  position: relative;
+}
+
+.class-cards .card::before {
+  content: "→";
+  position: absolute;
+  bottom: 14px;
+  right: 18px;
+  font-size: 22px;
+  color: #fbbf24;
+  opacity: 0.7;
+}
+
+.class-cards .card:hover {
+  transform: translateY(-5px);
+  border-color: #fbbf24;
+  border-top-color: #fbbf24;
+  box-shadow: 0 10px 25px rgba(251, 191, 36, 0.2);
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 22px;
+  border-radius: 13px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.22);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid #3b82f6;
+  transition: 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; 
+  max-height: 230px; 
+  backdrop-filter: blur(10px);
+}
+
+.card:hover {
+  max-height: 1200px; 
+  box-shadow: 0 8px 25px rgba(251, 191, 36, 0.15);
+  border-top-color: #fbbf24;
+  transform: translateY(-4px);
+}
+
+.card h3 {
+  color: var(--section-heading);
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.card p {
+  color: var(--card-text);
+  font-size: 14px;
+}
+
+.hover-content {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.45s ease, opacity 0.45s ease, margin-top 0.45s ease;
+}
+
+.card:hover .hover-content {
+  max-height: 2000px; 
+  opacity: 1;
+  margin-top: 15px; 
+}
+
+.hover-content ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hover-content ul li a {
+  display: block;
+  padding: 10px;
+  background: var(--box-bg);
+  color: var(--text-color);
+  text-decoration: none;
+  border-radius: 6px;
+  border-left: 4px solid #fbbf24;
+  font-weight: bold;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.hover-content ul li a:hover {
+  background: #fbbf24;
+  color: #000000;
+}
+
+.firebase-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.main-button {
+  display: inline-block;
+  background: #172554;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 22px;
+  margin-top: 15px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.main-button:hover { background: #dc2626; }
+
+.practice-option {
+  padding: 14px;
+  border-radius: 8px;
+  border: 2px solid var(--border-color);
+  background: var(--box-bg);
+  color: var(--text-color);
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s;
+  font-weight: bold;
+}
+
+.practice-option:hover {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.15);
+}
+
+.warning-text {
+  text-align: center;
+  color: #dc2626;
+  font-weight: 800;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+/* ===============================
+   CONTACT SECTION CARDS
+================================ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.contact-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-top: 4px solid #fbbf24;
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+.contact-box h3 {
+  color: var(--section-heading);
+  margin-bottom: 8px;
+  font-size: 19px;
+}
+
+.contact-number {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--text-color);
+  margin: 10px 0;
+  letter-spacing: 1px;
+}
+
+.contact-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-wa {
+  background: #16a34a;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.btn-wa:hover { background: #15803d; }
+
+.btn-call {
+  background: #2563eb;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 13px;
+  transition: 0.2s;
+}
+
+.btn-call:hover { background: #1d4ed8; }
+
+/* ===============================
+   DOWNLOAD SERIES & FOOTER
+================================ */
+.download-card {
+  background: var(--card-bg);
+  padding: 20px;
+  margin: 12px 0;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border: 1px solid var(--border-color);
+}
+
+footer {
+  background: #020617;
+  color: #ffffff;
+  text-align: center;
+  padding: 25px 15px;
+  margin-top: 40px;
+  border-top: 2px solid #fbbf24;
+}
+
+footer strong { color: #fbbf24; }
+
+/* ===============================
+   MOBILE RESPONSIVENESS
+================================ */
+@media(max-width: 900px) {
+  .top-bar {
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+  }
+  nav { justify-content: center; }
+}
+
+@media(max-width: 768px) {
+  .hero-wrapper {
+    min-height: 520px;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .hero-bg-img {
+    width: 100%;
+    height: 50%;
+    top: 0;
+    object-position: center 15%;
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+  .hero-overlay {
+    background: linear-gradient(to top, var(--bg-color) 45%, transparent 85%);
+  }
+  .hero-content {
+    padding-top: 210px;
+    text-align: center;
+  }
+  .hero-underline { margin: 12px auto; }
+  .hero-buttons { justify-content: center; }
+  .support-hub { margin: 15px 12px; }
+  .hero-content h1 { font-size: 26px; }
+  .hero-content h2 { font-size: 15px; }
+}
+
+@media(max-width: 600px) {
+  nav button { padding: 8px 10px; font-size: 12px; }
+  .count-box { min-width: 60px; padding: 10px 5px; }
+  .count-box strong { font-size: 20px; }
+  .dual-countdown-card h2 { font-size: 19px; }
+  .card { max-height: none; }
+  .hover-content { max-height: none; opacity: 1; margin-top: 15px; }
+}
+</style>
 </head>
+
 <body>
 
 <!-- TOP TICKER BANNER -->
 <div class="top-exam-banner">
   <div class="ticker-window">
     <div class="ticker-track">
-      <span>⏳ CBSE CLASS 10 BOARD EXAM: 22 FEB 2027 • CBSE CLASS 12 BOARD EXAM: 16 FEB 2027 • JEE & NEET PRACTICE AVAILABLE NOW!</span>
-      <span>⏳ CBSE CLASS 10 BOARD EXAM: 22 FEB 2027 • CBSE CLASS 12 BOARD EXAM: 16 FEB 2027 • JEE & NEET PRACTICE AVAILABLE NOW!</span>
+      <span>
+        ⏳ CBSE CLASS 10 BOARD EXAM: 22 FEB 2027 • CBSE CLASS 12 BOARD EXAM: 16 FEB 2027 • JEE & NEET PRACTICE AVAILABLE NOW!
+      </span>
+      <span>
+        ⏳ CBSE CLASS 10 BOARD EXAM: 22 FEB 2027 • CBSE CLASS 12 BOARD EXAM: 16 FEB 2027 • JEE & NEET PRACTICE AVAILABLE NOW!
+      </span>
     </div>
   </div>
 </div>
 
-<!-- TOP BRAND & NAVIGATION -->
+<!-- TOP BRAND & NAVIGATION BAR -->
 <div class="top-bar">
   <div class="brand-logo" onclick="showSection('home', document.querySelector('nav button:nth-child(1)'))">
     PHYSICS <span>WITH JB</span>
   </div>
+  
   <div class="top-bar-right">
     <nav>
       <button class="active" onclick="showSection('home',this)">HOME</button>
@@ -46,25 +966,33 @@
   <button onclick="playNext()" title="Next">⏭️</button>
 </div>
 
-<!-- HERO BANNER -->
+<!-- HERO BANNER SECTION -->
 <div class="hero-wrapper">
   <img src="banner.jpeg" class="hero-bg-img" alt="Jagnoor Singh">
   <div class="hero-overlay"></div>
+
   <div class="hero-content">
     <h1>Master CBSE, JEE & NEET<br><span>Physics with Clarity</span></h1>
     <div class="hero-underline"></div>
     <h2>Learn • Understand • Practice • Succeed</h2>
     <p>Notes, video lectures, numericals, and instant-feedback practice—all in one place.</p>
     <p class="hero-teacher">Jagnoor Singh | Physics Educator</p>
+    
     <div class="hero-buttons">
-      <button class="btn-primary" onclick="showSection('cbse', document.querySelector('nav button:nth-child(2)'))">CBSE Board</button>
-      <button class="btn-secondary" onclick="showSection('jee', document.querySelector('nav button:nth-child(3)'))">JEE</button>
-      <button class="btn-secondary" onclick="showSection('neet', document.querySelector('nav button:nth-child(4)'))">NEET</button>
+      <button class="btn-primary" onclick="showSection('cbse', document.querySelector('nav button:nth-child(2)'))">
+        CBSE Board
+      </button>
+      <button class="btn-secondary" onclick="showSection('jee', document.querySelector('nav button:nth-child(3)'))">
+        JEE
+      </button>
+      <button class="btn-secondary" onclick="showSection('neet', document.querySelector('nav button:nth-child(4)'))">
+        NEET
+      </button>
     </div>
   </div>
 </div>
 
-<!-- SUPPORT / CONTACT HUB -->
+<!-- DIRECT CONTACT & SUPPORT HUB -->
 <div class="support-hub">
   <a href="https://wa.me/971529909478" target="_blank" class="support-card">
     <div class="support-info">
@@ -73,6 +1001,7 @@
     </div>
     <span class="support-badge">💬 Chat UAE</span>
   </a>
+
   <a href="https://wa.me/919914420668" target="_blank" class="support-card">
     <div class="support-info">
       <span class="support-label">India WhatsApp / Call</span>
@@ -80,7 +1009,8 @@
     </div>
     <span class="support-badge">💬 Chat India</span>
   </a>
-  <a href="mailto:jagnoorbajwa@gmail.com?subject=Physics%20With%20JB%20-%20Feedback" class="support-card">
+
+  <a href="mailto:jagnoorbajwa@gmail.com?subject=Physics%20With%20JB%20-%20Feedback%20%26%20Suggestion" class="support-card">
     <div class="support-info">
       <span class="support-label">Feedback & Suggestions</span>
       <span class="support-value">jagnoorbajwa@gmail.com</span>
@@ -89,7 +1019,7 @@
   </a>
 </div>
 
-<!-- MAIN CONTENT -->
+<!-- MAIN CONTENT CONTAINER -->
 <div class="container">
 
 <!-- HOME -->
@@ -106,6 +1036,7 @@
         <div class="count-box"><strong id="seconds10">00</strong><span>SECONDS</span></div>
       </div>
     </div>
+
     <div class="dual-countdown-card class-12">
       <div class="flash-tag">⚡ TIME IS RUNNING OUT</div>
       <p class="label">CBSE CLASS 12 BOARD EXAM</p>
@@ -136,9 +1067,10 @@
   </div>
 </section>
 
-<!-- CBSE -->
+<!-- CBSE TAB -->
 <section id="cbse" class="page-section">
   <h2 class="section-heading">CBSE PHYSICS (GRADE 9 – 12)</h2>
+  
   <div class="sub-tabs">
     <button class="sub-tab-btn active" onclick="showSubSection('cbse', 'cbse9', this)">GRADE 9</button>
     <button class="sub-tab-btn" onclick="showSubSection('cbse', 'cbse10', this)">GRADE 10</button>
@@ -146,6 +1078,7 @@
     <button class="sub-tab-btn" onclick="showSubSection('cbse', 'cbse12', this)">GRADE 12 CBSE</button>
   </div>
 
+  <!-- CBSE GRADE 9 -->
   <div id="cbse9" class="sub-section active">
     <div class="cards">
       <div class="card">
@@ -193,6 +1126,7 @@
     </div>
   </div>
 
+  <!-- CBSE GRADE 10 -->
   <div id="cbse10" class="sub-section">
     <div class="cards">
       <div class="card" style="grid-column: 1 / -1;">
@@ -204,6 +1138,7 @@
           </ul>
         </div>
       </div>
+
       <div class="card" style="grid-column: 1 / -1;">
         <h3>QUESTION PRACTICE</h3>
         <p>Instant feedback quiz. <strong>(Hover to view)</strong></p>
@@ -215,6 +1150,7 @@
           <div id="practice-area-10" style="display: none;"></div>
         </div>
       </div>
+
       <div class="card">
         <h3>MOCK TEST</h3>
         <p>Evaluation tests. <strong>(Hover to view)</strong></p>
@@ -238,6 +1174,7 @@
     </div>
   </div>
 
+  <!-- CBSE GRADE 11 -->
   <div id="cbse11" class="sub-section">
     <div class="cards">
       <div class="card">
@@ -293,8 +1230,11 @@
     </div>
   </div>
 
+  <!-- CBSE GRADE 12 -->
   <div id="cbse12" class="sub-section">
-    <p class="warning-text">⚠️ Please Read Only. Do not distribute these notes.</p>
+    <p class="warning-text">
+      ⚠️ Please Read Only. Do not distribute these notes.
+    </p>
     <div class="cards">
       <div class="card" style="grid-column: 1 / -1;">
         <h3>NOTES (ALL CHAPTERS)</h3>
@@ -305,6 +1245,7 @@
           </ul>
         </div>
       </div>
+
       <div class="card" style="grid-column: 1 / -1;">
         <h3>QUESTION PRACTICE</h3>
         <p>Instant feedback MCQ & Assertion-Reason. <strong>(Hover to view)</strong></p>
@@ -316,6 +1257,7 @@
           <div id="practice-area-12" style="display: none;"></div>
         </div>
       </div>
+
       <div class="card">
         <h3>MOCK TEST</h3>
         <p>Evaluation mock tests. <strong>(Hover to view)</strong></p>
@@ -340,7 +1282,7 @@
   </div>
 </section>
 
-<!-- JEE -->
+<!-- JEE TAB -->
 <section id="jee" class="page-section">
   <h2 class="section-heading">JEE MAIN & ADVANCED PHYSICS</h2>
   <div class="cards">
@@ -388,7 +1330,7 @@
   </div>
 </section>
 
-<!-- NEET -->
+<!-- NEET TAB -->
 <section id="neet" class="page-section">
   <h2 class="section-heading">NEET PHYSICS PREPARATION</h2>
   <div class="cards">
@@ -433,34 +1375,37 @@
   </div>
 </section>
 
-<!-- CONTACT -->
+<!-- CONTACT US TAB -->
 <section id="contact" class="page-section">
   <h2 class="section-heading">CONTACT JAGNOOR SINGH (PHYSICS WITH JB)</h2>
-  <p style="text-align:center; max-width:600px; margin: 0 auto 25px;">
+  <p style="text-align:center; max-width:600px; margin: 0 auto 25px; color: var(--card-text);">
     Have a doubt, feedback, or suggestion? Reach out directly via WhatsApp, Call, or Email.
   </p>
+
   <div class="contact-grid">
     <div class="contact-box">
       <h3>🇦🇪 UAE Support</h3>
-      <p>WhatsApp & Direct Calling</p>
+      <p style="font-size:13px; color:var(--card-text);">WhatsApp & Direct Calling</p>
       <div class="contact-number">+971 52 990 9478</div>
       <div class="contact-actions">
         <a href="https://wa.me/971529909478" target="_blank" class="btn-wa">💬 WhatsApp UAE</a>
         <a href="tel:+971529909478" class="btn-call">📞 Call UAE</a>
       </div>
     </div>
+
     <div class="contact-box">
       <h3>🇮🇳 India Support</h3>
-      <p>WhatsApp & Direct Calling</p>
+      <p style="font-size:13px; color:var(--card-text);">WhatsApp & Direct Calling</p>
       <div class="contact-number">+91 99144 20668</div>
       <div class="contact-actions">
         <a href="https://wa.me/919914420668" target="_blank" class="btn-wa">💬 WhatsApp India</a>
         <a href="tel:+919914420668" class="btn-call">📞 Call India</a>
       </div>
     </div>
+
     <div class="contact-box">
       <h3>✉️ Feedback & Suggestions</h3>
-      <p>Send your queries or ideas anytime</p>
+      <p style="font-size:13px; color:var(--card-text);">Send your queries or ideas anytime</p>
       <div class="contact-number" style="font-size:17px;">jagnoorbajwa@gmail.com</div>
       <div class="contact-actions">
         <a href="mailto:jagnoorbajwa@gmail.com?subject=Feedback%20for%20Physics%20With%20JB" class="btn-call">✉️ Send Email</a>
@@ -469,7 +1414,7 @@
   </div>
 </section>
 
-<!-- DOWNLOADS -->
+<!-- DOWNLOAD SERIES -->
 <section id="downloads" class="page-section">
   <h2 class="section-heading">DOWNLOAD STUDY MATERIAL</h2>
   <p style="text-align:center">Access chapter-wise notes, PYQs, sample papers and revision material.</p>
@@ -486,12 +1431,274 @@
   <h3>PHYSICS WITH JB</h3>
   <p>Learn Physics with Concepts, Logic and Practice.</p>
   <p><strong>Jagnoor Singh</strong> | Physics Educator</p>
-  <p style="margin-top:8px; font-size:13px;">
-    🇦🇪 +971 52 990 9478 | 🇮🇳 +91 99144 20668 | jagnoorbajwa@gmail.com
+  <p style="margin-top:8px; font-size:13px; color:#cbd5e1;">
+    🇦🇪 +971 52 990 9478 &nbsp;|&nbsp; 🇮🇳 +91 99144 20668 &nbsp;|&nbsp; jagnoorbajwa@gmail.com
   </p>
   <p style="margin-top:12px;font-size:12px">© 2026 Physics With JB. All Rights Reserved.</p>
 </footer>
 
-<script src="script.js"></script>
+<script>
+/* ===============================
+   FIREBASE DATABASE CONNECTION
+================================ */
+const baseURL = "https://physicswithjb-f84c4-default-rtdb.asia-southeast1.firebasedatabase.app/";
+
+function loadChapters(gradeName, listElementId) {
+  const url = `${baseURL}${gradeName}.json`;
+  const listContainer = document.getElementById(listElementId);
+  
+  if (!listContainer) return;
+
+  fetch(url)
+    .then(response => response.json())
+    .then(data => {
+      listContainer.innerHTML = ''; 
+
+      if (data) {
+        for (const key in data) {
+          const chapter = data[key];
+          
+          if (chapter.link && chapter.link.includes(',')) {
+            const links = chapter.link.split(',');
+            links.forEach((singleLink, index) => {
+              const li = document.createElement('li');
+              li.innerHTML = `<a href="${singleLink.trim()}" target="_blank">${chapter.title} (Part ${index + 1})</a>`;
+              listContainer.appendChild(li);
+            });
+          } else {
+            const li = document.createElement('li');
+            li.innerHTML = `<a href="${chapter.link}" target="_blank">${chapter.title}</a>`;
+            listContainer.appendChild(li);
+          }
+        }
+      } else {
+        listContainer.innerHTML = '<li>No chapters found.</li>';
+      }
+    })
+    .catch(error => {
+      listContainer.innerHTML = '<li>Error loading data.</li>';
+    });
+}
+
+loadChapters('grade12', 'firebase-chapters');
+loadChapters('grade10', 'firebase-chapters-10');
+
+
+/* ===============================
+   INTERACTIVE PRACTICE LOGIC
+================================ */
+let practiceQuestions = [];
+let currentQIndex = 0;
+let currentCorrect = 0;
+
+async function startPractice(grade, type, containerId) {
+  const url = `${baseURL}practice/${grade}/${type}.json`;
+  const startScreen = document.getElementById(containerId.replace('practice-area', 'start'));
+  const container = document.getElementById(containerId);
+  
+  container.innerHTML = '<p style="text-align:center;">Loading questions...</p>';
+  container.style.display = 'block';
+  startScreen.style.display = 'none';
+  
+  try {
+    const response = await fetch(url);
+    const data = await response.json();
+    
+    if (!data) {
+      container.innerHTML = '<p style="text-align:center; color:#dc2626;">No questions added yet.</p>';
+      return;
+    }
+
+    practiceQuestions = Object.values(data);
+    currentQIndex = 0;
+    showQuestion(containerId);
+    
+  } catch (error) {
+    container.innerHTML = '<p style="text-align:center; color:#dc2626;">Error loading questions.</p>';
+  }
+}
+
+function showQuestion(containerId) {
+  const container = document.getElementById(containerId);
+  
+  if (currentQIndex >= practiceQuestions.length) {
+    container.innerHTML = `
+      <div style="background: var(--box-bg); padding: 20px; border-radius: 10px; text-align: center;">
+        <h3>🎉 Practice Complete!</h3>
+        <button class="main-button" style="margin-top:15px; width:100%;" onclick="document.getElementById('${containerId}').style.display='none';">Close</button>
+      </div>
+    `;
+    return;
+  }
+
+  const q = practiceQuestions[currentQIndex];
+  currentCorrect = q.correct;
+  
+  let optionsHTML = '';
+  q.options.forEach((opt, index) => {
+    optionsHTML += `<button class="practice-option" id="opt-${index}" onclick="checkAnswer(${index}, '${containerId}')">${opt}</button>`;
+  });
+
+  let imageHTML = '';
+  if (q.image) {
+    imageHTML = `<div style="text-align: center; margin-bottom: 20px;">
+                   <img src="${q.image}" alt="Diagram" style="max-width: 100%; max-height: 250px; border-radius: 8px;">
+                 </div>`;
+  }
+
+  container.innerHTML = `
+    <div style="background: var(--box-bg); padding: 20px; border-radius: 10px; border: 1px solid var(--border-color);">
+      <h4 style="margin-bottom: 15px; color: var(--section-heading); font-size: 18px; line-height: 1.4;">
+        <span style="font-size: 22px;">Q:</span> ${q.question}
+      </h4>
+      ${imageHTML}
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        ${optionsHTML}
+      </div>
+      <div id="feedback-${containerId}" style="margin-top: 15px; display: none; padding: 15px; background: var(--bg-color); border-radius: 8px; border-left: 4px solid #fbbf24;">
+        <strong id="fb-text-${containerId}"></strong>
+        <p style="margin-top:8px; color: var(--card-text);"><span style="color: var(--section-heading); font-weight: bold;">A:</span> <span id="fb-exp-${containerId}"></span></p>
+      </div>
+      <button id="next-${containerId}" class="main-button" style="display: none; margin-top: 15px; width: 100%;" onclick="nextQ('${containerId}')">Next Question</button>
+    </div>
+  `;
+}
+
+function checkAnswer(selectedIndex, containerId) {
+  const feedbackBox = document.getElementById(`feedback-${containerId}`);
+  const fbText = document.getElementById(`fb-text-${containerId}`);
+  const fbExp = document.getElementById(`fb-exp-${containerId}`);
+  const nextBtn = document.getElementById(`next-${containerId}`);
+  const q = practiceQuestions[currentQIndex];
+
+  const allOpts = document.querySelectorAll(`#${containerId} .practice-option`);
+  allOpts.forEach(btn => btn.style.pointerEvents = 'none');
+
+  if (selectedIndex === currentCorrect) {
+    document.getElementById(`opt-${selectedIndex}`).style.background = '#16a34a';
+    document.getElementById(`opt-${selectedIndex}`).style.color = 'white';
+    fbText.textContent = "✅ Correct!";
+    fbText.style.color = "#16a34a";
+  } else {
+    document.getElementById(`opt-${selectedIndex}`).style.background = '#dc2626';
+    document.getElementById(`opt-${selectedIndex}`).style.color = 'white';
+    document.getElementById(`opt-${currentCorrect}`).style.background = '#16a34a';
+    document.getElementById(`opt-${currentCorrect}`).style.color = 'white';
+    fbText.textContent = "❌ Incorrect.";
+    fbText.style.color = "#dc2626";
+  }
+
+  fbExp.textContent = q.explanation || "No explanation provided.";
+  feedbackBox.style.display = 'block';
+  nextBtn.style.display = 'block';
+}
+
+function nextQ(containerId) {
+  currentQIndex++;
+  showQuestion(containerId);
+}
+
+
+/* ===============================
+   THEME & MUSIC
+================================ */
+function toggleTheme() {
+  const body = document.body;
+  const themeBtn = document.getElementById('theme-btn');
+  body.classList.toggle('light-mode');
+  themeBtn.textContent = body.classList.contains('light-mode') ? '🌙' : '☀️';
+}
+
+const audio = document.getElementById('bg-music');
+const musicText = document.getElementById('music-text');
+const musicIcon = document.getElementById('music-icon');
+const playlist = ["Jheelay.mp3", "Tere Layi.mp3", "Aujla Szn.mp3", "Straight Up.mp3"];
+let currentSongIndex = 0;
+audio.src = playlist[currentSongIndex];
+audio.addEventListener('ended', playNext);
+
+function toggleMusic() {
+  if (audio.paused) {
+    audio.play();
+    musicText.textContent = "Stop";
+    musicIcon.textContent = "⏸️";
+  } else {
+    audio.pause();
+    musicText.textContent = "Play";
+    musicIcon.textContent = "🎵";
+  }
+}
+function playNext() {
+  currentSongIndex = (currentSongIndex + 1) % playlist.length;
+  audio.src = playlist[currentSongIndex];
+  audio.play();
+}
+function playBack() {
+  currentSongIndex = (currentSongIndex - 1 + playlist.length) % playlist.length;
+  audio.src = playlist[currentSongIndex];
+  audio.play();
+}
+
+
+/* ===============================
+   NAVIGATION & SUB-TABS
+================================ */
+function showSection(sectionId, button) {
+  document.querySelectorAll('.page-section').forEach(section => section.classList.remove('active'));
+  document.getElementById(sectionId).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+  if (button) button.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showSubSection(parentId, subId, btn) {
+  const parent = document.getElementById(parentId);
+  parent.querySelectorAll('.sub-section').forEach(sub => sub.classList.remove('active'));
+  document.getElementById(subId).classList.add('active');
+
+  parent.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+
+/* ===============================
+   COUNTDOWN
+================================ */
+function updateCountdowns() {
+  const now = new Date().getTime();
+
+  const examDate10 = new Date(2027, 1, 22, 0, 0, 0).getTime();
+  let diff10 = examDate10 - now;
+  if (diff10 > 0) {
+    const d = Math.floor(diff10 / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff10 / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff10 / (1000 * 60)) % 60);
+    const s = Math.floor((diff10 / 1000) % 60);
+    document.getElementById('days10').textContent = String(d).padStart(3, '0');
+    document.getElementById('hours10').textContent = String(h).padStart(2, '0');
+    document.getElementById('minutes10').textContent = String(m).padStart(2, '0');
+    document.getElementById('seconds10').textContent = String(s).padStart(2, '0');
+  }
+
+  const examDate12 = new Date(2027, 1, 16, 0, 0, 0).getTime();
+  let diff12 = examDate12 - now;
+  if (diff12 > 0) {
+    const d = Math.floor(diff12 / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff12 / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff12 / (1000 * 60)) % 60);
+    const s = Math.floor((diff12 / 1000) % 60);
+    document.getElementById('days12').textContent = String(d).padStart(3, '0');
+    document.getElementById('hours12').textContent = String(h).padStart(2, '0');
+    document.getElementById('minutes12').textContent = String(m).padStart(2, '0');
+    document.getElementById('seconds12').textContent = String(s).padStart(2, '0');
+  }
+}
+
+updateCountdowns();
+setInterval(updateCountdowns, 1000);
+</script>
+
 </body>
 </html>
