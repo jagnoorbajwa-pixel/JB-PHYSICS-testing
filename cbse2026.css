@@ -1,0 +1,21 @@
+/* Scoped CBSE 2026 practice styles — does not alter the rest of Physics With JB */
+.jb26-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+.jb26-tab{border:1px solid rgba(251,191,36,.45);background:rgba(15,23,42,.8);color:#e2e8f0;padding:11px 16px;border-radius:10px;font-weight:750;cursor:pointer}
+.jb26-tab.active{background:#fbbf24;color:#111827;border-color:#fbbf24}
+.jb26-shell{background:rgba(2,6,23,.55);border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:18px;color:#e5e7eb}
+.jb26-toolbar,.jb26-nav,.jb26-actions{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.jb26-toolbar{margin-bottom:15px}.jb26-toolbar label{font-weight:700;color:#fbbf24}
+.jb26-shell select{margin-left:8px;padding:8px 10px;border-radius:8px;background:#0f172a;color:#fff;border:1px solid #475569}
+.jb26-meta{font-size:12px;letter-spacing:.08em;color:#fbbf24;font-weight:800}
+.jb26-question{font-size:17px;line-height:1.75;white-space:pre-wrap;margin:14px 0;color:#f8fafc}
+.jb26-options{display:grid;gap:9px;margin:14px 0}
+.jb26-option{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border:1px solid rgba(148,163,184,.25);border-radius:9px;background:rgba(30,41,59,.55);cursor:pointer}
+.jb26-option input{margin-top:5px;accent-color:#fbbf24}.jb26-option:has(input:checked){border-color:#fbbf24;background:rgba(251,191,36,.1)}
+.jb26-btn{border:0;border-radius:9px;padding:10px 15px;font-weight:750;cursor:pointer;background:#fbbf24;color:#111827}
+.jb26-btn.alt{background:#334155;color:#f8fafc}.jb26-btn:disabled{opacity:.4;cursor:not-allowed}
+.jb26-feedback{margin-top:13px;padding:12px;border-radius:9px;background:rgba(51,65,85,.55);line-height:1.6}
+.jb26-page{margin-top:15px}.jb26-page summary{cursor:pointer;color:#fbbf24;font-weight:700}.jb26-page img{display:block;width:100%;height:auto;margin-top:10px;border-radius:8px;border:1px solid #475569}
+.jb26-source-note{font-size:12px;color:#94a3b8;margin-top:14px;line-height:1.5}
+.jb26-progress{font-size:13px;color:#cbd5e1}.jb26-nav{margin-top:14px}
+@media(max-width:600px){.jb26-shell{padding:12px}.jb26-question{font-size:15px}.jb26-tab{flex:1}}
+body.light-mode .jb26-shell{background:#f8fafc;color:#0f172a;border-color:#cbd5e1}body.light-mode .jb26-question{color:#0f172a}body.light-mode .jb26-option{background:#fff;color:#0f172a;border-color:#cbd5e1}body.light-mode .jb26-toolbar label{color:#92400e}
