@@ -919,6 +919,7 @@ footer strong { color: #fbbf24; }
   .hover-content { max-height: none; opacity: 1; margin-top: 15px; }
 }
 </style>
+<link rel="stylesheet" href="cbse2026.css">
 </head>
 
 <body>
@@ -1248,13 +1249,14 @@ footer strong { color: #fbbf24; }
 
       <div class="card" style="grid-column: 1 / -1;">
         <h3>QUESTION PRACTICE</h3>
-        <p>Instant feedback MCQ & Assertion-Reason. <strong>(Hover to view)</strong></p>
+        <p>CBSE 2026 Section A · Five paper sets · MCQ and Assertion &amp; Reason</p>
         <div class="hover-content" style="min-height: 200px;">
-          <div id="start-12" style="text-align: center; padding: 20px;">
-            <button class="main-button" onclick="startPractice('grade12', 'mcq', 'practice-area-12')">Start MCQ Quiz</button>
-            <button class="main-button" style="background:#2563eb; margin-top:10px;" onclick="startPractice('grade12', 'assertion', 'practice-area-12')">Start Assertion & Reason</button>
+          <div class="jb26-tabs" role="tablist" aria-label="CBSE 2026 question practice">
+            <button type="button" class="jb26-tab active" data-kind="mcq" role="tab" aria-selected="true">MCQ CBSE 2026</button>
+            <button type="button" class="jb26-tab" data-kind="assertion" role="tab" aria-selected="false">Assertion &amp; Reason CBSE 2026</button>
           </div>
-          <div id="practice-area-12" style="display: none;"></div>
+          <div id="jb26-practice" class="jb26-shell"></div>
+          <p class="jb26-source-note">Questions are transcribed from the uploaded five-set PDF. The PDF does not provide an answer key or worked solutions, so answers are not invented. Open the original page for diagrams and exact equation layout.</p>
         </div>
       </div>
 
@@ -1700,5 +1702,7 @@ updateCountdowns();
 setInterval(updateCountdowns, 1000);
 </script>
 
+<script src="cbse2026-data.js"></script>
+<script src="cbse2026.js"></script>
 </body>
 </html>
