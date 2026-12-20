@@ -919,7 +919,7 @@ footer strong { color: #fbbf24; }
   .hover-content { max-height: none; opacity: 1; margin-top: 15px; }
 }
 </style>
-<link rel="stylesheet" href="cbse2026.css">
+  <link rel="stylesheet" href="cbse2026.css">
 </head>
 
 <body>
@@ -1247,20 +1247,55 @@ footer strong { color: #fbbf24; }
         </div>
       </div>
 
-      <div class="card" style="grid-column: 1 / -1;">
-        <h3>QUESTION PRACTICE</h3>
-        <p>CBSE 2026 Section A · Five paper sets · MCQ and Assertion &amp; Reason</p>
-        <div class="hover-content" style="min-height: 200px;">
-          <div class="jb26-tabs" role="tablist" aria-label="CBSE 2026 question practice">
-            <button type="button" class="jb26-tab active" data-kind="mcq" role="tab" aria-selected="true">MCQ CBSE 2026</button>
-            <button type="button" class="jb26-tab" data-kind="assertion" role="tab" aria-selected="false">Assertion &amp; Reason CBSE 2026</button>
-          </div>
-          <div id="jb26-practice" class="jb26-shell"></div>
-          <p class="jb26-source-note">Questions are transcribed from the uploaded five-set PDF. The PDF does not provide an answer key or worked solutions, so answers are not invented. Open the original page for diagrams and exact equation layout.</p>
+      
+<div id="jb-cbse2026" style="grid-column:1 / -1;">
+  <div class="jb-practice-shell">
+    <div class="jb-practice-head">
+      <div>
+        <div class="jb-eyebrow">Physics With JB · Board Practice</div>
+        <h3>CBSE 2026 · Section A Question Practice</h3>
+        <div class="jb-muted">Practice all five paper sets with clear options, instant checking and worked explanations.</div>
+      </div>
+      <div class="jb-score" id="jb-score">Answered: 0/12</div>
+    </div>
+    <div class="jb-type-tabs" role="tablist" aria-label="Question type">
+      <button class="jb-tab active" type="button" data-type="mcq" role="tab">MCQ Practice · Q1–12</button>
+      <button class="jb-tab" type="button" data-type="assertion" role="tab">Assertion &amp; Reason · Q13–16</button>
+    </div>
+    <div class="jb-muted">Select a paper set</div>
+    <div class="jb-set-tabs" aria-label="CBSE paper sets">
+      <button class="jb-tab active" type="button" data-set="0">Set 1</button>
+      <button class="jb-tab" type="button" data-set="1">Set 2</button>
+      <button class="jb-tab" type="button" data-set="2">Set 3</button>
+      <button class="jb-tab" type="button" data-set="3">Set 4</button>
+      <button class="jb-tab" type="button" data-set="4">Set 5</button>
+    </div>
+    <div class="jb-question-card">
+      <div class="jb-question-meta">
+        <span class="jb-qnumber" id="jb-qnum">QUESTION 1</span>
+        <span id="jb-setcode">SET 1 · Q.P. CODE 55/3/1</span>
+        <span id="jb-qcount">Question 1 of 12</span>
+      </div>
+      <div class="jb-progress"><span id="jb-progress-fill" style="width:8.33%"></span></div>
+      <p class="jb-stem" id="jb-stem">Loading question…</p>
+      <div class="jb-option-list" id="jb-options"></div>
+      <div class="jb-feedback" id="jb-feedback" aria-live="polite"></div>
+      <a class="jb-source" id="jb-source-link" href="assets/pages/page-1.png" target="_blank" rel="noopener">View original paper page</a>
+      <div class="jb-actions">
+        <div class="jb-action-group">
+          <button class="jb-action" id="jb-prev" type="button">← Previous</button>
+          <button class="jb-action" id="jb-next" type="button">Next →</button>
+        </div>
+        <div class="jb-action-group">
+          <button class="jb-action" id="jb-reset" type="button">Reset practice</button>
+          <button class="jb-action primary" id="jb-check" type="button">Check answer</button>
         </div>
       </div>
-
-      <div class="card">
+      <div class="jb-note">Answers are independently derived. Five questions are flagged for source/diagram verification rather than displaying a potentially incorrect answer.</div>
+    </div>
+  </div>
+</div>
+<div class="card">
         <h3>MOCK TEST</h3>
         <p>Evaluation mock tests. <strong>(Hover to view)</strong></p>
         <div class="hover-content">
@@ -1702,7 +1737,7 @@ updateCountdowns();
 setInterval(updateCountdowns, 1000);
 </script>
 
-<script src="cbse2026-data.js"></script>
-<script src="cbse2026.js"></script>
+  <script src="cbse2026-data.js"></script>
+  <script src="cbse2026.js"></script>
 </body>
 </html>
