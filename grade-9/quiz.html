@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade 9 MCQ Quiz | Physics With JB</title>
+  <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+
+  <div class="quiz-topbar">
+    <h2>PHYSICS WITH JB · <span style="color:#fbbf24;">GRADE 9</span></h2>
+    <a href="../index.html" class="back-home-btn">← Back to Main Site</a>
+  </div>
+
+  <div id="jb-motion9-quiz" class="jb-slide-quiz">
+    <div class="jb-slide-header">
+      <div>
+        <h3>Motion & Force · Slide MCQ Quiz</h3>
+        <span id="m9-slide-counter">Slide 1 of 6</span>
+      </div>
+      <div class="jb-slide-tools">
+        <div class="jb-slide-timer">⏱️ <strong id="m9-slide-time">00:00</strong></div>
+        <button type="button" id="m9-max-btn" class="jb-tool-btn" onclick="toggleM9QuizSize()">⛶ Maximize</button>
+      </div>
+    </div>
+
+    <div id="m9-pace-status" class="jb-pace-bar">
+      Under 2 min = Perfect · 2–4 min = Good · Over 4 min = Look for the concept
+    </div>
+
+    <div id="m9-slide-stage" class="jb-slide-stage"></div>
+
+    <div class="jb-slide-footer">
+      <button type="button" class="main-button" onclick="prevM9Slide()">← Back</button>
+      <button type="button" class="main-button" style="background:#b45309;" onclick="showM9AnswerSlide()">Show Answer</button>
+      <button type="button" class="main-button" onclick="nextM9Slide()">Next →</button>
+    </div>
+  </div>
+
+  <script src="quiz.js"></script>
+</body>
+</html>
