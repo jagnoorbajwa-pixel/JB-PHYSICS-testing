@@ -923,7 +923,13 @@ footer strong { color: #fbbf24; }
 </head>
 
 <body>
+```[cite: 1]
 
+---
+
+## 2. Top Ticker Banner
+
+```html
 <!-- TOP TICKER BANNER -->
 <div class="top-exam-banner">
   <div class="ticker-window">
@@ -937,7 +943,13 @@ footer strong { color: #fbbf24; }
     </div>
   </div>
 </div>
+```[cite: 1]
 
+---
+
+## 3. Header & Navigation Bar
+
+```html
 <!-- TOP BRAND & NAVIGATION BAR -->
 <div class="top-bar">
   <div class="brand-logo" onclick="showSection('home', document.querySelector('nav button:nth-child(1)'))">
@@ -956,7 +968,13 @@ footer strong { color: #fbbf24; }
     <button id="theme-btn" onclick="toggleTheme()">🌙</button>
   </div>
 </div>
+```[cite: 1]
 
+---
+
+## 4. Floating Music Player
+
+```html
 <!-- MUSIC PLAYER -->
 <audio id="bg-music"></audio>
 <div id="music-controls">
@@ -966,7 +984,13 @@ footer strong { color: #fbbf24; }
   </button>
   <button onclick="playNext()" title="Next">⏭️</button>
 </div>
+```[cite: 1]
 
+---
+
+## 5. Hero Banner
+
+```html
 <!-- HERO BANNER SECTION -->
 <div class="hero-wrapper">
   <img src="banner.jpeg" class="hero-bg-img" alt="Jagnoor Singh">
@@ -992,7 +1016,13 @@ footer strong { color: #fbbf24; }
     </div>
   </div>
 </div>
+```[cite: 1]
 
+---
+
+## 6. Contact & Support Hub Bar
+
+```html
 <!-- DIRECT CONTACT & SUPPORT HUB -->
 <div class="support-hub">
   <a href="https://wa.me/971529909478" target="_blank" class="support-card">
@@ -1019,7 +1049,13 @@ footer strong { color: #fbbf24; }
     <span class="support-badge">✉️ Email Us</span>
   </a>
 </div>
+```[cite: 1]
 
+---
+
+## 7. Home Section (Countdowns & Goal Cards)
+
+```html
 <!-- MAIN CONTENT CONTAINER -->
 <div class="container">
 
@@ -1067,7 +1103,13 @@ footer strong { color: #fbbf24; }
     </div>
   </div>
 </section>
+```[cite: 1]
 
+---
+
+## 8. CBSE Section Wrapper & Sub-Tabs
+
+```html
 <!-- CBSE TAB -->
 <section id="cbse" class="page-section">
   <h2 class="section-heading">CBSE PHYSICS (GRADE 9 – 12)</h2>
@@ -1078,7 +1120,13 @@ footer strong { color: #fbbf24; }
     <button class="sub-tab-btn" onclick="showSubSection('cbse', 'cbse11', this)">GRADE 11</button>
     <button class="sub-tab-btn" onclick="showSubSection('cbse', 'cbse12', this)">GRADE 12 CBSE</button>
   </div>
+```[cite: 1]
 
+---
+
+## 9. CBSE Grade 9
+
+```html
   <!-- CBSE GRADE 9 -->
   <div id="cbse9" class="sub-section active">
     <div class="cards">
@@ -1126,7 +1174,13 @@ footer strong { color: #fbbf24; }
       </div>
     </div>
   </div>
+```[cite: 1]
 
+---
+
+## 10. CBSE Grade 10
+
+```html
   <!-- CBSE GRADE 10 -->
   <div id="cbse10" class="sub-section">
     <div class="cards">
@@ -1149,29 +1203,6 @@ footer strong { color: #fbbf24; }
             <button class="main-button" style="background:#2563eb; margin-top:10px;" onclick="startPractice('grade10', 'assertion', 'practice-area-10')">Start Assertion & Reason</button>
           </div>
           <div id="practice-area-10" style="display: none;"></div>
-        </div>
-      </div>
-      <div class="card g10-slide-card" style="grid-column: 1 / -1;">
-        <h3>QUESTION PRACTICE SLIDES</h3>
-        <p>One slide at a time • Scroll, use arrow keys, or click buttons • Zoom & Maximize supported</p>
-
-        <div id="g10-slide-wrapper" class="g10-slide-wrapper">
-          <div id="g10-slide-viewport" class="g10-slide-viewport">
-            <p id="g10-slide-status" class="g10-slide-status">Open Grade 10 to load practice slides...</p>
-            <canvas id="g10-slide-canvas"></canvas>
-          </div>
-
-          <div class="g10-slide-controls">
-            <button type="button" id="g10-prev-slide" disabled>← Prev</button>
-            <span id="g10-slide-counter">Slide 0 / 0</span>
-            <button type="button" id="g10-next-slide" disabled>Next →</button>
-
-            <button type="button" id="g10-zoom-out" disabled>Zoom -</button>
-            <span id="g10-zoom-label">100%</span>
-            <button type="button" id="g10-zoom-in" disabled>Zoom +</button>
-
-            <button type="button" id="g10-fullscreen-btn">Maximize</button>
-          </div>
         </div>
       </div>
 
@@ -1197,7 +1228,13 @@ footer strong { color: #fbbf24; }
       </div>
     </div>
   </div>
+```[cite: 1]
 
+---
+
+## 11. CBSE Grade 11
+
+```html
   <!-- CBSE GRADE 11 -->
   <div id="cbse11" class="sub-section">
     <div class="cards">
@@ -1253,7 +1290,13 @@ footer strong { color: #fbbf24; }
       </div>
     </div>
   </div>
+```[cite: 1]
 
+---
+
+## 12. CBSE Grade 12
+
+```html
   <!-- CBSE GRADE 12 -->
   <div id="cbse12" class="sub-section">
     <p class="warning-text">
@@ -1283,7 +1326,7 @@ footer strong { color: #fbbf24; }
     </div>
     <div class="jb-type-tabs" role="tablist" aria-label="Question type">
       <button class="jb-tab active" type="button" data-type="mcq" role="tab">MCQ Practice · Q1–12</button>
-      <button class="jb-tab" type="button" data-type="assertion" role="tab">Assertion &amp; Reason · Q13–16</button>
+      <button class="jb-tab" type="button" data-type="assertion" role="tab">Assertion & Reason · Q13–16</button>
     </div>
     <div class="jb-muted">Select a paper set</div>
     <div class="jb-set-tabs" aria-label="CBSE paper sets">
@@ -1341,7 +1384,13 @@ footer strong { color: #fbbf24; }
     </div>
   </div>
 </section>
+```[cite: 1]
 
+---
+
+## 13. JEE Section
+
+```html
 <!-- JEE TAB -->
 <section id="jee" class="page-section">
   <h2 class="section-heading">JEE MAIN & ADVANCED PHYSICS</h2>
@@ -1389,7 +1438,13 @@ footer strong { color: #fbbf24; }
     </div>
   </div>
 </section>
+```[cite: 1]
 
+---
+
+## 14. NEET Section
+
+```html
 <!-- NEET TAB -->
 <section id="neet" class="page-section">
   <h2 class="section-heading">NEET PHYSICS PREPARATION</h2>
@@ -1434,7 +1489,13 @@ footer strong { color: #fbbf24; }
     </div>
   </div>
 </section>
+```[cite: 1]
 
+---
+
+## 15. Contact Us Section
+
+```html
 <!-- CONTACT US TAB -->
 <section id="contact" class="page-section">
   <h2 class="section-heading">CONTACT JAGNOOR SINGH (PHYSICS WITH JB)</h2>
@@ -1473,7 +1534,13 @@ footer strong { color: #fbbf24; }
     </div>
   </div>
 </section>
+```[cite: 1]
 
+---
+
+## 16. Downloads Section
+
+```html
 <!-- DOWNLOAD SERIES -->
 <section id="downloads" class="page-section">
   <h2 class="section-heading">DOWNLOAD STUDY MATERIAL</h2>
@@ -1486,13 +1553,19 @@ footer strong { color: #fbbf24; }
 </section>
 
 </div>
+```[cite: 1]
 
+---
+
+## 17. Footer & Scripts (`<footer>` & `<script>`)
+
+```html
 <footer>
   <h3>PHYSICS WITH JB</h3>
   <p>Learn Physics with Concepts, Logic and Practice.</p>
   <p><strong>Jagnoor Singh</strong> | Physics Educator</p>
   <p style="margin-top:8px; font-size:13px; color:#cbd5e1;">
-    🇦🇪 +971 52 990 9478 &nbsp;|&nbsp; 🇮🇳 +91 99144 20668 &nbsp;|&nbsp; jagnoorbajwa@gmail.com
+    🇦🇪 +971 52 990 9478  |  🇮🇳 +91 99144 20668  |  jagnoorbajwa@gmail.com
   </p>
   <p style="margin-top:12px;font-size:12px">© 2026 Physics With JB. All Rights Reserved.</p>
 </footer>
@@ -1764,3 +1837,6 @@ setInterval(updateCountdowns, 1000);
   <script src="cbse2026.js"></script>
 </body>
 </html>
+```[cite: 1]
+
+
