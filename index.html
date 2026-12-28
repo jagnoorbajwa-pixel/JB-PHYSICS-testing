@@ -7,7 +7,7 @@
 
 <style>
 /* ===============================
-   GLOBAL DESIGN & THEME VARIABLES
+   1. GLOBAL DESIGN & THEME VARIABLES
 ================================ */
 :root {
   --bg-color: #060911;
@@ -56,7 +56,7 @@ body {
 }
 
 /* ===============================
-   TOP EXAM TICKER BANNER
+   2. TOP EXAM TICKER BANNER
 ================================ */
 .top-exam-banner {
   display: flex;
@@ -99,7 +99,7 @@ body {
 }
 
 /* ===============================
-   TOP BRAND + NAV BAR
+   3. TOP BRAND + NAV BAR
 ================================ */
 .top-bar {
   background: var(--topbar-bg);
@@ -187,7 +187,7 @@ nav button.active {
 }
 
 /* ===============================
-   MUSIC PLAYER
+   4. MUSIC PLAYER
 ================================ */
 #music-controls {
   position: fixed;
@@ -229,7 +229,7 @@ nav button.active {
 }
 
 /* ===============================
-   HERO BANNER SECTION
+   5. HERO BANNER SECTION
 ================================ */
 .hero-wrapper {
   position: relative;
@@ -388,7 +388,7 @@ body.light-mode .btn-secondary {
 }
 
 /* ===============================
-   CONTACT & SUPPORT HUB BAR
+   6. CONTACT & SUPPORT HUB BAR
 ================================ */
 .support-hub {
   display: grid;
@@ -450,7 +450,7 @@ body.light-mode .btn-secondary {
 }
 
 /* ===============================
-   MAIN CONTENT
+   7. MAIN CONTENT & COUNTDOWNS
 ================================ */
 .container {
   max-width: 1150px;
@@ -472,9 +472,6 @@ body.light-mode .btn-secondary {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ===============================
-   DUAL COUNTDOWN DASHBOARD
-================================ */
 .dual-countdown-wrapper {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -570,7 +567,7 @@ body:not(.light-mode) .dual-countdown-card.class-10 .count-box strong { color: #
 }
 
 /* ===============================
-   SUB-TABS (INSIDE CBSE)
+   8. SUB-TABS & CARDS
 ================================ */
 .sub-tabs {
   display: flex;
@@ -607,9 +604,6 @@ body:not(.light-mode) .dual-countdown-card.class-10 .count-box strong { color: #
 
 .sub-section.active { display: block; }
 
-/* ===============================
-   CARDS & HEADINGS
-================================ */
 .section-heading {
   text-align: center;
   font-size: 25px;
@@ -776,7 +770,7 @@ body:not(.light-mode) .dual-countdown-card.class-10 .count-box strong { color: #
 }
 
 /* ===============================
-   CONTACT SECTION CARDS
+   9. CONTACT, DOWNLOADS & FOOTER STYLES
 ================================ */
 .contact-grid {
   display: grid;
@@ -843,9 +837,6 @@ body:not(.light-mode) .dual-countdown-card.class-10 .count-box strong { color: #
 
 .btn-call:hover { background: #1d4ed8; }
 
-/* ===============================
-   DOWNLOAD SERIES & FOOTER
-================================ */
 .download-card {
   background: var(--card-bg);
   padding: 20px;
@@ -871,7 +862,7 @@ footer {
 footer strong { color: #fbbf24; }
 
 /* ===============================
-   MOBILE RESPONSIVENESS
+   10. MOBILE RESPONSIVENESS
 ================================ */
 @media(max-width: 900px) {
   .top-bar {
@@ -923,14 +914,10 @@ footer strong { color: #fbbf24; }
 </head>
 
 <body>
-```[cite: 1]
 
----
-
-## 2. Top Ticker Banner
-
-```html
-<!-- TOP TICKER BANNER -->
+<!-- ===============================
+     2. TOP EXAM TICKER BANNER
+================================ -->
 <div class="top-exam-banner">
   <div class="ticker-window">
     <div class="ticker-track">
@@ -943,14 +930,10 @@ footer strong { color: #fbbf24; }
     </div>
   </div>
 </div>
-```[cite: 1]
 
----
-
-## 3. Header & Navigation Bar
-
-```html
-<!-- TOP BRAND & NAVIGATION BAR -->
+<!-- ===============================
+     3. HEADER & NAVIGATION BAR
+================================ -->
 <div class="top-bar">
   <div class="brand-logo" onclick="showSection('home', document.querySelector('nav button:nth-child(1)'))">
     PHYSICS <span>WITH JB</span>
@@ -968,14 +951,10 @@ footer strong { color: #fbbf24; }
     <button id="theme-btn" onclick="toggleTheme()">🌙</button>
   </div>
 </div>
-```[cite: 1]
 
----
-
-## 4. Floating Music Player
-
-```html
-<!-- MUSIC PLAYER -->
+<!-- ===============================
+     4. MUSIC PLAYER
+================================ -->
 <audio id="bg-music"></audio>
 <div id="music-controls">
   <button onclick="playBack()" title="Previous">⏮️</button>
@@ -984,14 +963,10 @@ footer strong { color: #fbbf24; }
   </button>
   <button onclick="playNext()" title="Next">⏭️</button>
 </div>
-```[cite: 1]
 
----
-
-## 5. Hero Banner
-
-```html
-<!-- HERO BANNER SECTION -->
+<!-- ===============================
+     5. HERO BANNER SECTION
+================================ -->
 <div class="hero-wrapper">
   <img src="banner.jpeg" class="hero-bg-img" alt="Jagnoor Singh">
   <div class="hero-overlay"></div>
@@ -1016,14 +991,10 @@ footer strong { color: #fbbf24; }
     </div>
   </div>
 </div>
-```[cite: 1]
 
----
-
-## 6. Contact & Support Hub Bar
-
-```html
-<!-- DIRECT CONTACT & SUPPORT HUB -->
+<!-- ===============================
+     6. CONTACT & SUPPORT HUB BAR
+================================ -->
 <div class="support-hub">
   <a href="https://wa.me/971529909478" target="_blank" class="support-card">
     <div class="support-info">
@@ -1049,17 +1020,15 @@ footer strong { color: #fbbf24; }
     <span class="support-badge">✉️ Email Us</span>
   </a>
 </div>
-```[cite: 1]
 
----
-
-## 7. Home Section (Countdowns & Goal Cards)
-
-```html
-<!-- MAIN CONTENT CONTAINER -->
+<!-- ===============================
+     7. MAIN CONTENT CONTAINER
+================================ -->
 <div class="container">
 
-<!-- HOME -->
+<!-- ===============================
+     7A. HOME SECTION
+================================ -->
 <section id="home" class="page-section active">
   <div class="dual-countdown-wrapper">
     <div class="dual-countdown-card class-10">
@@ -1103,14 +1072,10 @@ footer strong { color: #fbbf24; }
     </div>
   </div>
 </section>
-```[cite: 1]
 
----
-
-## 8. CBSE Section Wrapper & Sub-Tabs
-
-```html
-<!-- CBSE TAB -->
+<!-- ===============================
+     8. CBSE TAB WRAPPER
+================================ -->
 <section id="cbse" class="page-section">
   <h2 class="section-heading">CBSE PHYSICS (GRADE 9 – 12)</h2>
   
@@ -1120,14 +1085,10 @@ footer strong { color: #fbbf24; }
     <button class="sub-tab-btn" onclick="showSubSection('cbse', 'cbse11', this)">GRADE 11</button>
     <button class="sub-tab-btn" onclick="showSubSection('cbse', 'cbse12', this)">GRADE 12 CBSE</button>
   </div>
-```[cite: 1]
 
----
-
-## 9. CBSE Grade 9
-
-```html
-  <!-- CBSE GRADE 9 -->
+  <!-- ===============================
+       9. CBSE GRADE 9
+  ================================ -->
   <div id="cbse9" class="sub-section active">
     <div class="cards">
       <div class="card">
@@ -1174,14 +1135,10 @@ footer strong { color: #fbbf24; }
       </div>
     </div>
   </div>
-```[cite: 1]
 
----
-
-## 10. CBSE Grade 10
-
-```html
-  <!-- CBSE GRADE 10 -->
+  <!-- ===============================
+       10. CBSE GRADE 10
+  ================================ -->
   <div id="cbse10" class="sub-section">
     <div class="cards">
       <div class="card" style="grid-column: 1 / -1;">
@@ -1228,14 +1185,10 @@ footer strong { color: #fbbf24; }
       </div>
     </div>
   </div>
-```[cite: 1]
 
----
-
-## 11. CBSE Grade 11
-
-```html
-  <!-- CBSE GRADE 11 -->
+  <!-- ===============================
+       11. CBSE GRADE 11
+  ================================ -->
   <div id="cbse11" class="sub-section">
     <div class="cards">
       <div class="card">
@@ -1290,14 +1243,10 @@ footer strong { color: #fbbf24; }
       </div>
     </div>
   </div>
-```[cite: 1]
 
----
-
-## 12. CBSE Grade 12
-
-```html
-  <!-- CBSE GRADE 12 -->
+  <!-- ===============================
+       12. CBSE GRADE 12
+  ================================ -->
   <div id="cbse12" class="sub-section">
     <p class="warning-text">
       ⚠️ Please Read Only. Do not distribute these notes.
@@ -1384,14 +1333,10 @@ footer strong { color: #fbbf24; }
     </div>
   </div>
 </section>
-```[cite: 1]
 
----
-
-## 13. JEE Section
-
-```html
-<!-- JEE TAB -->
+<!-- ===============================
+     13. JEE SECTION
+================================ -->
 <section id="jee" class="page-section">
   <h2 class="section-heading">JEE MAIN & ADVANCED PHYSICS</h2>
   <div class="cards">
@@ -1438,14 +1383,10 @@ footer strong { color: #fbbf24; }
     </div>
   </div>
 </section>
-```[cite: 1]
 
----
-
-## 14. NEET Section
-
-```html
-<!-- NEET TAB -->
+<!-- ===============================
+     14. NEET SECTION
+================================ -->
 <section id="neet" class="page-section">
   <h2 class="section-heading">NEET PHYSICS PREPARATION</h2>
   <div class="cards">
@@ -1489,14 +1430,10 @@ footer strong { color: #fbbf24; }
     </div>
   </div>
 </section>
-```[cite: 1]
 
----
-
-## 15. Contact Us Section
-
-```html
-<!-- CONTACT US TAB -->
+<!-- ===============================
+     15. CONTACT US SECTION
+================================ -->
 <section id="contact" class="page-section">
   <h2 class="section-heading">CONTACT JAGNOOR SINGH (PHYSICS WITH JB)</h2>
   <p style="text-align:center; max-width:600px; margin: 0 auto 25px; color: var(--card-text);">
@@ -1534,14 +1471,10 @@ footer strong { color: #fbbf24; }
     </div>
   </div>
 </section>
-```[cite: 1]
 
----
-
-## 16. Downloads Section
-
-```html
-<!-- DOWNLOAD SERIES -->
+<!-- ===============================
+     16. DOWNLOADS SECTION
+================================ -->
 <section id="downloads" class="page-section">
   <h2 class="section-heading">DOWNLOAD STUDY MATERIAL</h2>
   <p style="text-align:center">Access chapter-wise notes, PYQs, sample papers and revision material.</p>
@@ -1553,13 +1486,10 @@ footer strong { color: #fbbf24; }
 </section>
 
 </div>
-```[cite: 1]
 
----
-
-## 17. Footer & Scripts (`<footer>` & `<script>`)
-
-```html
+<!-- ===============================
+     17. FOOTER & SCRIPTS
+================================ -->
 <footer>
   <h3>PHYSICS WITH JB</h3>
   <p>Learn Physics with Concepts, Logic and Practice.</p>
@@ -1838,5 +1768,3 @@ setInterval(updateCountdowns, 1000);
 </body>
 </html>
 ```[cite: 1]
-
-
